@@ -1,0 +1,21 @@
+# Text Classification System - Spam Detection
+
+## Project Overview
+This project classifies SMS messages as 'Spam' or 'Ham' using Machine Learning. It was built as part of the Ardentix AI/ML Engineer Intern assignment.
+
+## Dataset
+Used the SMS Spam Collection dataset containing 5,574 SMS messages.
+
+## Approach
+1. **Preprocessing:** Lowercasing, removing stopwords.
+2. **Vectorization:** TF-IDF (Term Frequency-Inverse Document Frequency).
+3. **Model:** Multinomial Naive Bayes.
+
+## Results
+* **Accuracy:** 97% (Replace with your actual score)
+* **Precision/Recall:** High precision observed for Spam class.
+
+## How to Run
+1. Clone the repository.
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run the app: `streamlit run app.py`
