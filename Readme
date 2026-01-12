@@ -1,21 +1,61 @@
-# Text Classification System - Spam Detection
+# SMS Spam Classifier
 
 ## Project Overview
-This project classifies SMS messages as 'Spam' or 'Ham' using Machine Learning. It was built as part of the Ardentix AI/ML Engineer Intern assignment.
+This repository contains a simple SMS spam detection project (Ardentix assignment). It demonstrates data preprocessing, feature extraction, and a baseline classification model plus a Streamlit app and a Jupyter notebook for exploration and retraining.
 
-## Dataset
-Used the SMS Spam Collection dataset containing 5,574 SMS messages.
+## Repository Structure
+- `app.py` — Streamlit app to interact with the model and classify messages.
+- `notebook.ipynb` — Notebook with data exploration, preprocessing, model training, and evaluation steps.
+- `data/spam.csv` — Dataset (label and message columns).
+- `requirements.txt` — Python dependencies.
 
-## Approach
-1. **Preprocessing:** Lowercasing, removing stopwords.
-2. **Vectorization:** TF-IDF (Term Frequency-Inverse Document Frequency).
-3. **Model:** Multinomial Naive Bayes.
+## Requirements
+- Python 3.8+ recommended
+- Install dependencies:
 
-## Results
-* **Accuracy:** 97% (Replace with your actual score)
-* **Precision/Recall:** High precision observed for Spam class.
+```bash
+pip install -r requirements.txt
+```
 
-## How to Run
-1. Clone the repository.
-2. Install dependencies: `pip install -r requirements.txt`
-3. Run the app: `streamlit run app.py`
+If you use a virtual environment on Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+## Quick Start
+
+1. Run the Streamlit app (interactive UI):
+
+```bash
+streamlit run app.py
+```
+
+2. Open the analysis and retraining notebook:
+
+```bash
+jupyter notebook notebook.ipynb
+```
+
+## Data
+The `data/spam.csv` file contains labeled SMS messages. Typical columns are `label` (spam/ham) and `message` (text). Inspect `notebook.ipynb` for preprocessing details and sample usage.
+
+## Notes on NLTK
+If the project uses NLTK stopwords or tokenizers, download required corpora once:
+
+```python
+python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt')"
+```
+
+## Retraining / Reproducing Results
+- Open `notebook.ipynb` and follow the cells to preprocess, vectorize (e.g., TF-IDF), train a classifier (e.g., MultinomialNB), and evaluate.
+- Optionally persist a trained model (e.g., with `joblib`) and update `app.py` to load it.
+
+## Tips
+- Keep your `requirements.txt` in sync after adding packages: `pip freeze > requirements.txt`.
+- For production or larger datasets, consider adding unit tests, a training script, and a simple CI/CD step.
+
+## Contact
+If you want changes (additional docs, CI, or packaging), tell me which you'd like next.
